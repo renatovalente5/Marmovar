@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icone from '../components/Icone.astro';
+import { href } from '../lib/url';
+import { navPrincipal } from '../data/navegacao';
+---
+<BaseLayout
+  title="Página não encontrada — Marmovar"
+  description="A página que procura não existe ou foi movida."
+  path="/404/"
+  noindex
+>
+  <section class="section erro">
+    <div class="container container--narrow erro__inner">
+      <p class="eyebrow">Erro 404</p>
+      <h1>Página não encontrada</h1>
+      <p class="lead">A página que procura não existe ou foi movida. Talvez encontre o que precisa aqui:</p>
+      <div class="erro__actions">
+        <a href={href('/')} class="btn btn--primary">Voltar ao início</a>
+        <a href={href('/contactos/')} class="btn btn--ghost">Pedir orçamento <Icone nome="seta" tamanho={16} /></a>
+      </div>
+      <nav class="erro__nav" aria-label="Páginas principais">
+        <ul role="list">
+          {navPrincipal.map((item) => <li><a href={href(item.href)}>{item.texto}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .erro { min-height: 60vh; display: flex; align-items: center; }
+  .erro__inner { text-align: center; }
+  .erro h1 { margin-top: 0.5rem; }
+  .erro .lead { margin: 1rem auto 0; max-width: 36rem; }
+  .erro__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
+  .erro__nav ul { list-style: none; padding: 0; margin: 3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; }
+  .erro__nav a { color: var(--text-muted); text-decoration: none; font-size: var(--step--1); }
+  .erro__nav a:hover { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+</style>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icone from '../components/Icone.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { empresa } from '../data/empresa';
+import { paginaSchema, breadcrumbSchema } from '../lib/schema';
+import type { NomeIcone } from '../lib/icones';
+
+const valores: { icone: NomeIcone; titulo: string; texto: string }[] = [
+  { icone: 'parede', titulo: 'Detalhe', texto: 'O resultado está nas juntas, na continuidade do veio e no rigor de cada aresta.' },
+  { icone: 'medida', titulo: 'Personalização', texto: 'Cada peça nasce do levantamento no local e do material escolhido pelo cliente.' },
+  { icone: 'check', titulo: 'Honestidade', texto: 'Falamos de forma clara sobre materiais, soluções e o que é possível em cada caso.' },
+];
+const processo = [
+  { n: '01', titulo: 'Contacto e orçamento', texto: 'Conhecemos o seu projeto e preparamos um orçamento.' },
+  { n: '02', titulo: 'Levantamento de medidas', texto: 'Quando necessário, medimos no local para garantir o rigor.' },
+  { n: '03', titulo: 'Escolha do material', texto: 'Ajudamos a escolher a pedra certa para a utilização e estética.' },
+  { n: '04', titulo: 'Preparação e corte', texto: 'Preparamos o material e os recortes de cada peça.' },
+  { n: '05', titulo: 'Aplicação', texto: 'Assentamos com atenção às juntas, veios e acabamentos.' },
+  { n: '06', titulo: 'Verificação final', texto: 'Conferimos o resultado consigo, ao detalhe.' },
+];
+const schema = [
+  paginaSchema('Sobre', '/sobre/', 'Sobre a Marmovar — especialistas na aplicação de pedra natural em Ovar.'),
+  breadcrumbSchema([{ nome: 'Início', path: '/' }, { nome: 'Sobre', path: '/sobre/' }]),
+];
+---
+<BaseLayout
+  title="Sobre — Marmovar | Especialistas em pedra natural"
+  description="A Marmovar é uma empresa de Ovar especializada na aplicação e colocação de pedra natural. Conheça a nossa forma de trabalhar."
+  path="/sobre/"
+  {schema}
+>
+  <PageHero
+    eyebrow="Sobre"
+    titulo="A Marmovar"
+    texto="Uma empresa jovem e em crescimento, dedicada à aplicação e colocação de pedra natural com rigor e atenção ao detalhe."
+  />
+
+  <section class="section">
+    <div class="container sobre-intro">
+      <div class="stack">
+        <p class="lead">
+          Sediada em {empresa.morada.localidade}, a Marmovar dedica-se à aplicação e colocação de pedra
+          natural — granito, mármore, quartzo, cerâmico e quartzito — em bancadas e ilhas de cozinha,
+          casas de banho, revestimentos e pavimentos.
+        </p>
+        <p>
+          Acreditamos que a pedra natural é um dos materiais que mais carácter dá a um espaço. Por isso,
+          tratamos cada projeto com o cuidado que merece: desde a escolha do material e o aproveitamento
+          do veio, até ao rigor das juntas e dos acabamentos.
+        </p>
+        <p>
+          Trabalhamos para proprietários que constroem ou remodelam, e em colaboração com arquitetos,
+          designers de interiores e empresas de construção que procuram um acabamento sólido, elegante
+          e bem executado.
+        </p>
+      </div>
+      <aside class="sobre-facts">
+        <h2 class="visually-hidden">Em síntese</h2>
+        <dl>
+          <div><dt>Especialidade</dt><dd>Aplicação de pedra natural</dd></div>
+          <div><dt>Materiais</dt><dd>Granito, mármore, quartzo, cerâmico, quartzito</dd></div>
+          <div><dt>Localização</dt><dd>{empresa.morada.concelho}, {empresa.morada.distrito}</dd></div>
+          <div><dt>Área de atuação</dt><dd>{empresa.areaAtuacao}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">O que nos move</p>
+        <h2>Os nossos valores</h2>
+      </div>
+      <ul class="grid valores-grid" role="list">
+        {valores.map((v) => (
+          <li class="card">
+            <span class="valor__icon"><Icone nome={v.icone} tamanho={26} /></span>
+            <h3>{v.titulo}</h3>
+            <p class="muted">{v.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="processo">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Como trabalhamos</p>
+        <h2>O nosso processo</h2>
+      </div>
+      <ol class="grid processo-grid">
+        {processo.map((p) => (
+          <li class="processo-step">
+            <span class="processo-step__n">{p.n}</span>
+            <h3>{p.titulo}</h3>
+            <p class="muted">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaFinal />
+</BaseLayout>
+
+<style>
+  .sobre-intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 820px) { .sobre-intro { grid-template-columns: 1fr; } }
+  .sobre-facts { padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--stone-50); }
+  .sobre-facts dl { display: grid; gap: 1.1rem; }
+  .sobre-facts dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-ink); font-weight: 600; }
+  .sobre-facts dd { margin: 0.2rem 0 0; color: var(--text); }
+
+  .valores-grid { grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin-top: 2.5rem; }
+  @media (max-width: 760px) { .valores-grid { grid-template-columns: 1fr; } }
+  .valor__icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; color: var(--gold-ink); background: var(--stone-100); border-radius: var(--r-md); margin-bottom: 0.75rem; }
+
+  .processo-grid { grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin-top: 2.5rem; }
+  @media (max-width: 820px) { .processo-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .processo-grid { grid-template-columns: 1fr; } }
+  .processo-step { padding-top: 1.25rem; border-top: 1px solid var(--line-dark); }
+  .processo-step__n { font-family: var(--ff-serif); font-size: var(--step-2); color: var(--gold); }
+  .processo-step h3 { margin: 0.5rem 0 0.4rem; color: var(--on-dark); }
+</style>

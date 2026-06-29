@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import marca from '../assets/brand/logo-mark.png';
+import Icone from './Icone.astro';
+import { navPrincipal, navLegal } from '../data/navegacao';
+import { href } from '../lib/url';
+import {
+  empresa,
+  telLink,
+  whatsappLink,
+  mapaLink,
+  moradaUmaLinha,
+  notaCustoChamada,
+} from '../data/empresa';
+
+const ano = new Date().getFullYear();
+const m = empresa.morada;
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href={href('/')} class="footer-logo" aria-label="Marmovar — página inicial">
+        <Image src={marca} alt="" width={40} height={40} />
+        <span>Marmovar</span>
+      </a>
+      <p class="footer-tagline">Aplicação e colocação de pedra natural — granito, mármore, quartzo, cerâmico e quartzito.</p>
+      {(empresa.social.instagram || empresa.social.facebook) && (
+        <ul class="footer-social" aria-label="Redes sociais">
+          {empresa.social.instagram && (
+            <li><a href={empresa.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Marmovar (abre noutro separador)"><Icone nome="instagram" tamanho={20} /></a></li>
+          )}
+          {empresa.social.facebook && (
+            <li><a href={empresa.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook da Marmovar (abre noutro separador)"><Icone nome="facebook" tamanho={20} /></a></li>
+          )}
+        </ul>
+      )}
+    </div>
+
+    <nav class="footer-col" aria-label="Navegação do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+        {navPrincipal.map((item) => <li><a href={href(item.href)}>{item.texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Contactos</h2>
+      <ul class="footer-contacts">
+        <li>
+          <a href={telLink}>{empresa.telefoneDisplay}</a>
+          <span class="cost-note">{notaCustoChamada}</span>
+        </li>
+        <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
+        <li><a href={mapaLink} target="_blank" rel="noopener noreferrer">{moradaUmaLinha}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Informação</h2>
+      <ul>
+        {navLegal.map((item) => <li><a href={href(item.href)}>{item.texto}</a></li>)}
+        <li><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">Livro de Reclamações</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-legal">
+    <p>
+      <strong>{empresa.nomeLegal}</strong> · NIPC {empresa.nipc} · Capital social {empresa.capitalSocial} ·
+      {m.rua}, {m.codigoPostal} {m.localidade} · {empresa.conservatoria}, matrícula n.º {empresa.matricula}.
+    </p>
+    <p class="footer-copy">© {ano} {empresa.nomeLegal}. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: var(--on-dark-soft); padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.6fr 1fr 1.3fr 1fr; }
+  @media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .footer-logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .footer-logo span { font-family: var(--ff-serif); font-size: 1.5rem; color: var(--on-dark); letter-spacing: 0.02em; }
+  .footer-tagline { margin-top: 1rem; max-width: 30ch; color: var(--on-dark-muted); font-size: var(--step--1); line-height: 1.6; }
+
+  .footer-social { display: flex; gap: 0.75rem; list-style: none; padding: 0; margin-top: 1.25rem; }
+  .footer-social a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border: 1px solid var(--line-dark); border-radius: 50%;
+    color: var(--on-dark-soft);
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+  }
+  .footer-social a:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+
+  .footer-col h2 { font-family: var(--ff-sans); font-size: var(--step--1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .footer-col a { color: var(--on-dark-soft); text-decoration: none; font-size: var(--step--1); transition: color var(--transition); }
+  .footer-col a:hover { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  .footer-contacts li { line-height: 1.4; }
+  .cost-note { display: block; font-size: 0.72rem; color: var(--on-dark-muted); margin-top: 0.15rem; }
+
+  .footer-legal { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.75rem; border-top: 1px solid var(--line-dark); }
+  .footer-legal p { font-size: 0.78rem; color: var(--on-dark-muted); line-height: 1.6; }
+  .footer-copy { margin-top: 0.5rem; }
+</style>

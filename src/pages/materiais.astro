@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icone from '../components/Icone.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { materiais } from '../data/materiais';
+import { href } from '../lib/url';
+import { paginaSchema, breadcrumbSchema } from '../lib/schema';
+
+const schema = [
+  paginaSchema('Materiais', '/materiais/', 'Granito, mármore, quartzo, cerâmico e quartzito — características e aplicações.'),
+  breadcrumbSchema([{ nome: 'Início', path: '/' }, { nome: 'Materiais', path: '/materiais/' }]),
+];
+---
+<BaseLayout
+  title="Materiais — Marmovar | Granito, mármore, quartzo, cerâmico e quartzito"
+  description="Conheça os materiais com que a Marmovar trabalha — granito, mármore, quartzo, cerâmico e quartzito: aparência, características, aplicações e cuidados."
+  path="/materiais/"
+  {schema}
+>
+  <PageHero
+    eyebrow="Materiais"
+    titulo="As pedras com que trabalhamos"
+    texto="Cada material tem a sua personalidade, resistência e manutenção. Reunimos aqui o essencial para o ajudar a escolher."
+  />
+
+  <nav class="section materiais-nav" aria-label="Atalhos para materiais">
+    <div class="container">
+      <ul role="list">
+        {materiais.map((m) => <li><a href={`#${m.slug}`}>{m.nome}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  {materiais.map((m, i) => (
+    <section class={`section material ${i % 2 === 1 ? 'section--stone' : ''}`} id={m.slug}>
+      <div class="container material__inner">
+        <div class="material__head">
+          <p class="eyebrow">Material</p>
+          <h2>{m.nome}</h2>
+          <p class="lead">{m.resumo}</p>
+        </div>
+        <dl class="material__specs">
+          <div><dt><Icone nome="parede" tamanho={18} /> Aparência</dt><dd>{m.aparencia}</dd></div>
+          <div><dt><Icone nome="check" tamanho={18} /> Características</dt><dd>{m.caracteristicas}</dd></div>
+          <div><dt><Icone nome="bancada" tamanho={18} /> Aplicações habituais</dt><dd>{m.aplicacoes}</dd></div>
+          <div><dt><Icone nome="medida" tamanho={18} /> Cuidados</dt><dd>{m.cuidados}</dd></div>
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container">
+      <div class="nota-card">
+        <Icone nome="check" tamanho={22} />
+        <p>As características podem variar consoante a variedade e o lote de cada pedra. Ajudamos a escolher a solução mais adequada ao seu projeto — <a href={href('/contactos/')}>fale connosco</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal titulo="Não sabe qual escolher?" texto="Apresentamos as opções e explicamos as diferenças, para escolher a pedra certa para a sua utilização." />
+</BaseLayout>
+
+<style>
+  .materiais-nav { padding-block: 1.25rem; border-bottom: 1px solid var(--line); position: sticky; top: var(--header-h, 72px); background: var(--white); z-index: 50; }
+  .materiais-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+  .materiais-nav a { display: inline-block; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-size: var(--step--1); color: var(--text-soft); text-decoration: none; transition: all var(--transition); }
+  .materiais-nav a:hover { border-color: var(--gold); color: var(--ink); }
+
+  .material { scroll-margin-top: calc(var(--header-h, 72px) + 5rem); }
+  .material__inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 820px) { .material__inner { grid-template-columns: 1fr; } }
+  .material__head .lead { margin-top: 0.75rem; color: var(--text-soft); }
+  .material__head h2 { font-size: var(--step-3); }
+  .material__specs { display: grid; gap: 1.25rem; }
+  .material__specs > div { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .material__specs > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .material__specs dt { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--text); margin-bottom: 0.3rem; }
+  .material__specs dt :global(svg) { color: var(--gold-ink); }
+  .material__specs dd { margin: 0; color: var(--text-soft); }
+
+  .nota-card { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem 1.75rem; background: var(--ink); color: var(--on-dark-soft); border-radius: var(--r-lg); }
+  .nota-card :global(svg) { flex: none; color: var(--gold); margin-top: 0.2rem; }
+  .nota-card a { color: var(--gold); }
+</style>

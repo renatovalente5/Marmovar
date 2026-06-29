@@ -1,0 +1,32 @@
+---
+/**
+ * Ícones SVG inline (sem dependências). Definições em src/lib/icones.ts.
+ * Uso: <Icone nome="telefone" /> ou <Icone nome="bancada" tamanho={28} />
+ */
+import { stroke, filled, type NomeIcone } from '../lib/icones';
+
+interface Props {
+  nome: NomeIcone;
+  tamanho?: number;
+  class?: string;
+}
+const { nome, tamanho = 24, class: clazz } = Astro.props;
+
+const isFill = nome in filled;
+const inner = isFill ? filled[nome as keyof typeof filled] : stroke[nome as keyof typeof stroke];
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={tamanho}
+  height={tamanho}
+  class={clazz}
+  aria-hidden="true"
+  focusable="false"
+  fill={isFill ? 'currentColor' : 'none'}
+  stroke={isFill ? 'none' : 'currentColor'}
+  stroke-width={isFill ? undefined : 1.6}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={inner}
+/>

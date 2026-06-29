@@ -1,0 +1,16 @@
+{
+  "name": "Marmovar — Pedra natural",
+  "short_name": "Marmovar",
+  "description": "Aplicação e colocação de pedra natural — granito, mármore, quartzo, cerâmico e quartzito. Ovar, Aveiro.",
+  "lang": "pt-PT",
+  "start_url": "/Marmovar/",
+  "scope": "/Marmovar/",
+  "display": "standalone",
+  "background_color": "#161413",
+  "theme_color": "#161413",
+  "icons": [
+    { "src": "/Marmovar/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Marmovar/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/Marmovar/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

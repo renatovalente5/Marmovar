@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { href } from '../lib/url';
+import { empresa, moradaUmaLinha, notaCustoChamada } from '../data/empresa';
+import { paginaSchema } from '../lib/schema';
+
+const atualizado = new Date().toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+const schema = paginaSchema('Termos e Aviso Legal', '/termos/', 'Termos de utilização e identificação legal do site da Marmovar.');
+---
+<BaseLayout
+  title="Termos e Aviso Legal — Marmovar"
+  description="Termos de utilização, identificação legal, propriedade intelectual e resolução alternativa de litígios do site da Marmovar."
+  path="/termos/"
+  {schema}
+>
+  <PageHero eyebrow="Informação" titulo="Termos e Aviso Legal" trilho={[]} />
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <p class="updated">Última atualização: {atualizado}</p>
+
+        <div class="callout">
+          <p>Este texto é uma base de boa-fé e deve ser validado pela {empresa.nomeLegal} ou por um profissional jurídico antes da divulgação pública do site.</p>
+        </div>
+
+        <h2>1. Identificação</h2>
+        <p>Este site é propriedade e responsabilidade de:</p>
+        <dl>
+          <dt>{empresa.nomeLegal}</dt>
+          <dd>
+            NIPC {empresa.nipc} · Capital social {empresa.capitalSocial}<br />
+            Sede: {moradaUmaLinha}<br />
+            {empresa.conservatoria}, matrícula n.º {empresa.matricula}<br />
+            CAE: {empresa.cae}<br />
+            E-mail: <a href={`mailto:${empresa.email}`}>{empresa.email}</a> · Telefone: {empresa.telefoneDisplay} ({notaCustoChamada})
+          </dd>
+        </dl>
+
+        <h2>2. Objeto</h2>
+        <p>
+          Este site tem natureza meramente informativa, destinando-se a apresentar a atividade, os serviços e os
+          trabalhos da {empresa.nomeComercial}, bem como a facilitar o contacto e o pedido de orçamento. As imagens e
+          descrições têm carácter ilustrativo; cada projeto é objeto de orçamento e condições próprias.
+        </p>
+
+        <h2>3. Propriedade intelectual</h2>
+        <p>
+          Os conteúdos deste site — textos, fotografias de trabalhos, logótipo, marca e demais elementos gráficos —
+          são propriedade da {empresa.nomeLegal} ou são utilizados com autorização, e estão protegidos por direitos de
+          autor e direitos conexos. Não é permitida a sua reprodução, distribuição ou utilização sem autorização prévia
+          e por escrito.
+        </p>
+
+        <h2>4. Limitação de responsabilidade</h2>
+        <p>
+          Procuramos manter a informação deste site atual e rigorosa, mas não garantimos a ausência de imprecisões ou
+          de interrupções de serviço. A {empresa.nomeComercial} não se responsabiliza por danos resultantes da
+          utilização do site nem pelo conteúdo de sites de terceiros para os quais existam ligações.
+        </p>
+
+        <h2>5. Ligações para terceiros</h2>
+        <p>
+          Este site pode conter ligações para sites e serviços de terceiros (por exemplo, redes sociais ou o Google
+          Maps). Essas ligações são disponibilizadas por conveniência e não implicam a nossa responsabilidade pelas
+          respetivas políticas ou conteúdos.
+        </p>
+
+        <h2>6. Proteção de dados</h2>
+        <p>
+          O tratamento de dados pessoais no âmbito deste site é descrito na nossa
+          <a href={href('/privacidade/')}>Política de Privacidade</a>.
+        </p>
+
+        <h2>7. Livro de Reclamações</h2>
+        <p>
+          Nos termos da lei, dispomos de Livro de Reclamações. Pode apresentar uma reclamação eletrónica em
+          <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a>.
+        </p>
+
+        <h2>8. Resolução Alternativa de Litígios (RAL)</h2>
+        <p>
+          Em caso de litígio de consumo, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios.
+          Para a área de Ovar (distrito de Aveiro), a entidade competente é o
+          <strong>CNIACC — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo</strong>
+          (<a href="https://www.cniacc.pt" target="_blank" rel="noopener noreferrer">www.cniacc.pt</a>),
+          que atua nas zonas não abrangidas por outros centros de arbitragem.
+        </p>
+        <p>
+          Pode obter mais informação no Portal do Consumidor —
+          <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>.
+        </p>
+
+        <h2>9. Lei aplicável</h2>
+        <p>
+          A utilização deste site rege-se pela lei portuguesa. Para a resolução de qualquer litígio são competentes os
+          tribunais portugueses, sem prejuízo dos direitos do consumidor previstos na lei.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

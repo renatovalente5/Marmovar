@@ -1,0 +1,55 @@
+---
+import { href, absoluteUrl } from '../lib/url';
+import { empresa } from '../data/empresa';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // ex.: "/servicos/"
+  image?: string; // caminho público da imagem OG (default og.jpg)
+  noindex?: boolean;
+  schema?: object | object[];
+}
+const { title, description, path, image = '/og.jpg', noindex = false, schema } = Astro.props;
+
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl(image);
+const siteName = `${empresa.nomeComercial} — Pedra natural`;
+const schemaList = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+<meta name="theme-color" content="#161413" />
+<meta name="author" content={empresa.nomeLegal} />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Favicons / ícones -->
+<link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={href('/favicon-32.png')} sizes="32x32" type="image/png" />
+<link rel="icon" href={href('/favicon-16.png')} sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+<link rel="manifest" href={href('/site.webmanifest')} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="pt_PT" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${empresa.nomeComercial} — aplicação de pedra natural`} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={`${empresa.nomeComercial} — aplicação de pedra natural`} />
+
+{schemaList.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />)}

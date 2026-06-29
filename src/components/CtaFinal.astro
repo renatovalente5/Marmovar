@@ -1,0 +1,45 @@
+---
+import Icone from './Icone.astro';
+import { href } from '../lib/url';
+import { whatsappLink, telLink, empresa, notaCustoChamada } from '../data/empresa';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+}
+const {
+  titulo = 'Tem um projeto em mente?',
+  texto = 'Conte-nos o que pretende. Apresentamos as opções de material e preparamos um orçamento à medida do seu projeto.',
+} = Astro.props;
+---
+<section class="section section--dark cta-final">
+  <div class="container cta-final__inner">
+    <div class="cta-final__text">
+      <p class="eyebrow">Pedir orçamento</p>
+      <h2>{titulo}</h2>
+      <p class="lead">{texto}</p>
+    </div>
+    <div class="cta-final__actions">
+      <a href={href('/contactos/')} class="btn btn--primary btn--lg">Pedir orçamento</a>
+      <div class="cta-final__direct">
+        <a href={whatsappLink} class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+          <Icone nome="whatsapp" /> WhatsApp
+        </a>
+        <a href={telLink} class="btn btn--ghost">
+          <Icone nome="telefone" /> {empresa.telefoneDisplay}
+        </a>
+      </div>
+      <p class="cta-final__note">{notaCustoChamada}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-final__inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (max-width: 820px) { .cta-final__inner { grid-template-columns: 1fr; } }
+  .cta-final__text .lead { margin-top: 1rem; }
+  .cta-final__actions { display: grid; gap: 1rem; justify-items: start; }
+  @media (max-width: 820px) { .cta-final__actions { justify-items: stretch; } }
+  .cta-final__direct { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cta-final__note { font-size: 0.75rem; color: var(--on-dark-muted); }
+</style>

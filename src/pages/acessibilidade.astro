@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { href } from '../lib/url';
+import { empresa } from '../data/empresa';
+import { paginaSchema } from '../lib/schema';
+
+const atualizado = new Date().toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+const schema = paginaSchema('Acessibilidade', '/acessibilidade/', 'Compromisso de acessibilidade do site da Marmovar.');
+---
+<BaseLayout
+  title="Acessibilidade — Marmovar"
+  description="O compromisso da Marmovar com a acessibilidade do seu site, segundo as diretrizes WCAG 2.2 nível AA."
+  path="/acessibilidade/"
+  {schema}
+>
+  <PageHero eyebrow="Informação" titulo="Declaração de acessibilidade" trilho={[]} />
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <p class="updated">Última atualização: {atualizado}</p>
+
+        <p>
+          A {empresa.nomeComercial} quer que este site seja utilizável pelo maior número possível de pessoas. Por isso,
+          procurámos desenvolvê-lo de acordo com as <strong>Diretrizes de Acessibilidade para o Conteúdo Web
+          (WCAG) 2.2, nível AA</strong>, ainda que esta não seja uma obrigação legal aplicável à nossa atividade.
+        </p>
+
+        <h2>Medidas adotadas</h2>
+        <ul>
+          <li>Estrutura em HTML semântico, com uma hierarquia de títulos coerente;</li>
+          <li>Navegação completa por teclado e indicador de foco visível;</li>
+          <li>Contraste de cor adequado entre texto e fundo;</li>
+          <li>Textos alternativos descritivos nas imagens de conteúdo;</li>
+          <li>Botões e ligações com nomes claros e descritivos;</li>
+          <li>Atalho para saltar diretamente para o conteúdo principal;</li>
+          <li>Respeito pela preferência de redução de movimento do sistema;</li>
+          <li>Conteúdo legível e funcional com ampliação (zoom) e em diferentes tamanhos de ecrã.</li>
+        </ul>
+
+        <h2>Limitações conhecidas</h2>
+        <p>
+          Apesar do nosso esforço, podem existir conteúdos que ainda não cumpram integralmente todos os critérios. Se
+          encontrar alguma dificuldade de acesso, agradecemos que nos avise — comprometemo-nos a procurar uma solução.
+        </p>
+
+        <h2>Contacto</h2>
+        <p>
+          Para reportar um problema de acessibilidade ou pedir informação noutro formato, contacte-nos através de
+          <a href={`mailto:${empresa.email}`}>{empresa.email}</a> ou pela <a href={href('/contactos/')}>página de contactos</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

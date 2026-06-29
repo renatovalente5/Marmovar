@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { empresa, moradaUmaLinha } from '../data/empresa';
+import { paginaSchema } from '../lib/schema';
+
+const atualizado = new Date().toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' });
+const schema = paginaSchema('Política de Privacidade', '/privacidade/', 'Como a Marmovar trata os seus dados pessoais.');
+---
+<BaseLayout
+  title="Política de Privacidade — Marmovar"
+  description="Como a Marmovar Concept, Lda trata os seus dados pessoais, ao abrigo do RGPD e da legislação portuguesa."
+  path="/privacidade/"
+  {schema}
+>
+  <PageHero eyebrow="Informação" titulo="Política de Privacidade" trilho={[]} />
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <p class="updated">Última atualização: {atualizado}</p>
+
+        <div class="callout">
+          <p>Este texto é uma base de boa-fé e deve ser validado pela {empresa.nomeLegal} ou por um profissional jurídico antes da divulgação pública do site.</p>
+        </div>
+
+        <h2>1. Responsável pelo tratamento</h2>
+        <p>
+          O responsável pelo tratamento dos dados pessoais é a <strong>{empresa.nomeLegal}</strong>
+          (NIPC {empresa.nipc}), com sede em {moradaUmaLinha}. Para qualquer questão relacionada com
+          privacidade, pode contactar-nos através do e-mail <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.
+        </p>
+        <p>Não dispomos de Encarregado de Proteção de Dados (DPO), por não ser legalmente exigível à nossa atividade.</p>
+
+        <h2>2. Que dados tratamos e com que finalidade</h2>
+        <p>Este site é informativo e <strong>não tem formulários nem áreas de registo</strong>. Os dados pessoais que tratamos resultam, essencialmente, do contacto que estabelece connosco:</p>
+        <dl>
+          <dt>Pedidos de contacto e orçamento</dt>
+          <dd>Quando nos contacta por e-mail, telefone ou WhatsApp, tratamos os dados que nos fornece (por exemplo, nome, contacto e a descrição do trabalho) com a finalidade de responder ao seu pedido e preparar um orçamento. Base legal: diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b) do RGPD) e/ou o seu consentimento (alínea a).</dd>
+          <dt>Funcionamento técnico do site</dt>
+          <dd>O site é alojado em servidores de terceiros que, para entregar as páginas e garantir a segurança, podem registar dados técnicos de ligação (como o endereço IP). Base legal: interesse legítimo (artigo 6.º, n.º 1, alínea f) do RGPD).</dd>
+        </dl>
+
+        <h2>3. Cookies e tecnologias de seguimento</h2>
+        <p>
+          Este site <strong>não utiliza cookies</strong> de análise, de publicidade nem de seguimento. As tipografias são
+          servidas a partir do próprio site (não são carregadas de serviços externos) e não incorporamos conteúdos de
+          terceiros que sejam carregados automaticamente. Por esse motivo, não é apresentado qualquer banner de cookies.
+        </p>
+        <p>
+          O mapa da nossa localização abre através de uma ligação para o Google Maps apenas quando carrega no respetivo
+          botão — nesse momento, passa a estar sujeito à política de privacidade da Google.
+        </p>
+
+        <h2>4. Com quem partilhamos os dados</h2>
+        <ul>
+          <li><strong>Fornecedor de alojamento do site</strong> (GitHub Pages / GitHub, Inc., do grupo Microsoft), enquanto subcontratante técnico.</li>
+          <li><strong>Fornecedor de e-mail</strong> que utilizamos para receber e responder às suas mensagens.</li>
+          <li>Se nos contactar por <strong>WhatsApp</strong>, os dados dessa conversa são também tratados pela Meta Platforms, nos termos da política de privacidade do WhatsApp.</li>
+        </ul>
+        <p>Não vendemos nem cedemos os seus dados pessoais a terceiros para fins de marketing.</p>
+
+        <h2>5. Transferências internacionais</h2>
+        <p>
+          Alguns dos fornecedores acima indicados (por exemplo, o alojamento do site e o WhatsApp) podem tratar dados
+          em servidores localizados fora do Espaço Económico Europeu, nomeadamente nos Estados Unidos da América. Essas
+          transferências assentam em mecanismos de salvaguarda previstos no RGPD, como o <em>Data Privacy Framework</em>
+          UE-EUA e/ou cláusulas contratuais-tipo.
+        </p>
+
+        <h2>6. Durante quanto tempo conservamos os dados</h2>
+        <p>
+          Conservamos os dados apenas pelo período necessário para responder ao seu pedido e, se daí resultar uma
+          relação comercial, pelos prazos exigidos por obrigações legais (por exemplo, fiscais). Findo esse período, os
+          dados são eliminados ou anonimizados.
+        </p>
+
+        <h2>7. Os seus direitos</h2>
+        <p>Nos termos do RGPD, pode, a qualquer momento, exercer os direitos de:</p>
+        <ul>
+          <li>Acesso, retificação e apagamento dos seus dados;</li>
+          <li>Limitação e oposição ao tratamento;</li>
+          <li>Portabilidade dos dados;</li>
+          <li>Retirar o consentimento, sem comprometer a licitude do tratamento já efetuado.</li>
+        </ul>
+        <p>
+          Para exercer estes direitos, contacte-nos através de <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.
+          Não são tomadas decisões automatizadas nem é feita definição de perfis com base nos seus dados.
+        </p>
+
+        <h2>8. Reclamações</h2>
+        <p>
+          Se considerar que o tratamento dos seus dados viola a lei, tem o direito de apresentar reclamação à autoridade
+          de controlo: a <strong>Comissão Nacional de Proteção de Dados (CNPD)</strong> —
+          <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

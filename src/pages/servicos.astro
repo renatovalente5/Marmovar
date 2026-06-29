@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icone from '../components/Icone.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { servicos } from '../data/servicos';
+import { href } from '../lib/url';
+import { paginaSchema, breadcrumbSchema } from '../lib/schema';
+
+const schema = [
+  paginaSchema('Serviços', '/servicos/', 'Serviços de aplicação de pedra natural da Marmovar.'),
+  breadcrumbSchema([{ nome: 'Início', path: '/' }, { nome: 'Serviços', path: '/servicos/' }]),
+];
+---
+<BaseLayout
+  title="Serviços — Marmovar | Bancadas, casas de banho, revestimentos e pavimentos"
+  description="Aplicação de pedra natural pela Marmovar: bancadas e ilhas de cozinha, casas de banho, revestimentos de paredes, pavimentos e soluções à medida."
+  path="/servicos/"
+  {schema}
+>
+  <PageHero
+    eyebrow="Serviços"
+    titulo="O que fazemos"
+    texto="Aplicamos pedra natural e materiais cerâmicos em casa, do detalhe da bancada ao revestimento completo de um espaço."
+  />
+
+  <div class="servicos-list">
+    {servicos.map((s, i) => (
+      <section class={`section servico ${i % 2 === 1 ? 'section--stone' : ''}`} id={s.slug}>
+        <div class="container servico__inner">
+          <div class="servico__media">
+            <span class="servico__icon"><Icone nome={s.icone} tamanho={32} /></span>
+            <span class="servico__num">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="servico__body">
+            <h2>{s.titulo}</h2>
+            <p class="lead">{s.descricao}</p>
+            <ul class="tick-list servico__apps">
+              {s.aplicacoes.map((a) => <li>{a}</li>)}
+            </ul>
+            <a href={href('/contactos/')} class="btn btn--ghost servico__cta">Pedir orçamento <Icone nome="seta" tamanho={16} /></a>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CtaFinal />
+</BaseLayout>
+
+<style>
+  .servico__inner { display: grid; grid-template-columns: 200px 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 760px) { .servico__inner { grid-template-columns: 1fr; gap: 1.25rem; } }
+  .servico__media { display: flex; align-items: center; gap: 1rem; }
+  .servico__icon {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 72px; height: 72px; color: var(--gold-ink);
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg);
+  }
+  .section--stone .servico__icon { background: var(--white); }
+  .servico__num { font-family: var(--ff-serif); font-size: var(--step-4); color: var(--stone-300); line-height: 1; }
+  .servico__body .lead { margin-top: 0.75rem; color: var(--text-soft); }
+  .servico__apps { margin-top: 1.5rem; grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 520px) { .servico__apps { grid-template-columns: 1fr; } }
+  .servico__cta { margin-top: 1.75rem; }
+</style>
