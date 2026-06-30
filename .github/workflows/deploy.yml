@@ -1,14 +1,11 @@
 name: Deploy para GitHub Pages
 
 on:
-  # Acionamento MANUAL (separador Actions → "Run workflow").
-  # O site só fica público depois de: Settings → Pages → Source = "GitHub Actions".
+  # Publica automaticamente em cada push para a branch principal.
+  push:
+    branches: [main]
+  # Permite também acionar manualmente (separador Actions → "Run workflow").
   workflow_dispatch:
-
-  # Para PUBLICAR AUTOMATICAMENTE em cada push, descomentar o bloco abaixo
-  # (depois de ativar o GitHub Pages com Source = GitHub Actions):
-  # push:
-  #   branches: [main]
 
 # Permissões necessárias para publicar no GitHub Pages
 permissions:

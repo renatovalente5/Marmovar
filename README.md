@@ -54,15 +54,12 @@ npm run preview    # serve dist/ localmente para validação final
 
 ## Publicação (GitHub Pages)
 
-A publicação usa o **GitHub Actions** (ver `.github/workflows/deploy.yml`). Para ir para o ar:
+A publicação é **automática** através do **GitHub Actions** (ver `.github/workflows/deploy.yml`):
 
-1. No GitHub: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-2. Publicar uma vez: separador **Actions → "Deploy para GitHub Pages" → Run workflow**.
-   O site fica em `https://renatovalente5.github.io/Marmovar/` (HTTPS automático).
-3. **Publicação automática em cada `push`** (opcional): no `deploy.yml`, descomentar o gatilho
-   `push: branches: [main]`. A partir daí, cada `push` para `main` republica o site.
-
-> O gatilho automático vem **desativado de propósito** para o site não ir para o ar antes de tempo.
+1. No GitHub, o Pages está com **Settings → Pages → Source = GitHub Actions**.
+2. Cada `push` para a branch `main` faz build e publica em
+   `https://renatovalente5.github.io/Marmovar/` (HTTPS automático).
+3. Também é possível publicar manualmente em **Actions → "Deploy para GitHub Pages" → Run workflow**.
 
 > **Domínio próprio:** quando existir, defina-o em **Settings → Pages**, crie um ficheiro `public/CNAME`
 > com o domínio, e em `astro.config.mjs` altere `site` para o domínio e remova/ajuste `base` (passa a `/`).
