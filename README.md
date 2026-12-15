@@ -4,7 +4,7 @@ Website institucional da **Marmovar Concept, Lda** (marca **Marmovar**), empresa
 colocação de pedra natural — granito, mármore, quartzo, cerâmico e quartzito — sediada em Ovar (Aveiro).
 
 - **Stack:** [Astro](https://astro.build) 5 + TypeScript (saída 100% estática)
-- **Alojamento:** GitHub Pages → `https://renatovalente5.github.io/Marmovar/`
+- **Alojamento:** Worker da Cloudflare só de ficheiros (`marmovar-site`, desde 14 dez 2026); o endereço está na variável `SITE_URL` do repositório
 - **Idioma:** Português de Portugal (pt-PT)
 - **Objetivo de conversão:** *Pedir orçamento*
 
@@ -15,7 +15,7 @@ colocação de pedra natural — granito, mármore, quartzo, cerâmico e quartzi
 1. [Requisitos](#requisitos)
 2. [Instalação e desenvolvimento](#instalação-e-desenvolvimento)
 3. [Build de produção](#build-de-produção)
-4. [Publicação (GitHub Pages)](#publicação-github-pages)
+4. [Publicação (Cloudflare)](#publicação-cloudflare)
 5. [Estrutura do projeto](#estrutura-do-projeto)
 6. [Como atualizar conteúdos](#como-atualizar-conteúdos)
 7. [Decisões técnicas](#decisões-técnicas)
@@ -33,7 +33,7 @@ colocação de pedra natural — granito, mármore, quartzo, cerâmico e quartzi
 
 ```bash
 npm install        # instalar dependências
-npm run dev        # servidor de desenvolvimento → http://localhost:4321/Marmovar/
+npm run dev        # servidor de desenvolvimento → http://localhost:4321/
 ```
 
 Comandos disponíveis:
@@ -52,18 +52,17 @@ npm run build      # gera o site estático em dist/ (imagens otimizadas em AVIF/
 npm run preview    # serve dist/ localmente para validação final
 ```
 
-## Publicação (GitHub Pages)
+## Publicação (Cloudflare)
 
-A publicação é **automática** através do **GitHub Actions** (ver `.github/workflows/deploy.yml`):
+A publicação é **automática** através do **GitHub Actions** (ver `.github/workflows/deploy.yml`), num Worker da
+Cloudflare só de ficheiros (`marmovar-site`):
 
-1. No GitHub, o Pages está com **Settings → Pages → Source = GitHub Actions**.
-2. Cada `push` para a branch `main` faz build e publica em
-   `https://renatovalente5.github.io/Marmovar/` (HTTPS automático).
-3. Também é possível publicar manualmente em **Actions → "Deploy para GitHub Pages" → Run workflow**.
+1. O endereço do site está na variável **SITE_URL** do repositório (Settings → Secrets and variables → Actions →
+   Variables); o `astro.config.mjs`, o `robots.txt` e o sitemap leem-no. Localmente, sem SITE_URL, usa-se `http://localhost:4321`.
+2. Cada `push` para a branch `main` faz build, testa o embrulho e publica (dois jobs: `construir`, sem segredos, e `publicar`).
+3. Também é possível publicar manualmente em **Actions → "Publicar na Cloudflare" → Run workflow**.
 
-> **Domínio próprio:** quando existir, defina-o em **Settings → Pages**, crie um ficheiro `public/CNAME`
-> com o domínio, e em `astro.config.mjs` altere `site` para o domínio e remova/ajuste `base` (passa a `/`).
-> Atualize também os URLs absolutos em `public/robots.txt` e `public/site.webmanifest`.
+> **Domínio próprio:** quando existir, ponha-o em `SITE_URL` e trate da rota do Worker na zona do domínio.
 
 ## Estrutura do projeto
 
@@ -71,7 +70,7 @@ A publicação é **automática** através do **GitHub Actions** (ver `.github/w
 Marmovar/
 ├─ .github/workflows/deploy.yml   # CI/CD para GitHub Pages
 ├─ astro.config.mjs               # config (site, base, sitemap, imagens)
-├─ public/                        # assets servidos tal-qual (favicons, robots, og, manifest)
+├─ public/                        # assets servidos tal-qual (favicons, og, manifest); o robots.txt sai de src/pages/robots.txt.ts
 ├─ src/
 │  ├─ assets/
 │  │  ├─ brand/                   # logo.png (cabeçalho), logo-mark.png (rodapé)

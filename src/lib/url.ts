@@ -1,8 +1,8 @@
 /**
- * Helpers de URL cientes da `base` do site (necessário no GitHub Pages, base = /Marmovar).
+ * Helpers de URL cientes da `base` do site (o site vive na raiz; se um dia tiver `base`, passa a funcionar sem mexer nas páginas).
  * Use sempre `href('/servicos/')` em vez de escrever caminhos absolutos à mão.
  */
-const BASE = import.meta.env.BASE_URL; // ex.: "/Marmovar/"
+const BASE = import.meta.env.BASE_URL; // "/" na raiz
 
 /** Constrói um caminho interno respeitando a base. Aceita "/servicos/" ou "servicos/". */
 export function href(path = '/'): string {
@@ -14,6 +14,6 @@ export function href(path = '/'): string {
 
 /** URL absoluta (para canonical, OG, sitemap, schema). */
 export function absoluteUrl(path = '/'): string {
-  const site = import.meta.env.SITE ?? 'https://renatovalente5.github.io';
+  const site = import.meta.env.SITE ?? 'http://localhost:4321';
   return new URL(href(path), site).toString();
 }

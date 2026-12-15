@@ -2,15 +2,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Site publicado em GitHub Pages: https://renatovalente5.github.io/Marmovar/
-// Se for atribuído um domínio próprio, alterar `site` e remover `base` (ver README).
-const SITE = 'https://renatovalente5.github.io';
-const BASE = '/Marmovar';
+// Site publicado num Worker da Cloudflare só de ficheiros (marmovar-site), na raiz, desde 14 dez 2026.
+// O endereço vem da variável SITE_URL (no CI, a variável do repositório; não se escreve aqui, o repositório é
+// público). Se for atribuído um domínio próprio, basta pôr o domínio em SITE_URL (ver README).
+const SITE = (process.env.SITE_URL || 'http://localhost:4321').replace(/\/$/, '');
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
-  base: BASE,
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap()],

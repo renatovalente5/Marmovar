@@ -1,4 +1,12 @@
-name: Deploy para GitHub Pages
+# A PUBLICAÇÃO do site da Marmovar num Worker da Cloudflare só de ficheiros (marmovar-site) desde 14 dez 2026:
+# nenhum site fica no GitHub Pages. O endereço (workers.dev, na raiz) está na variável SITE_URL do repositório;
+# o Astro, o robots.txt e o sitemap leem-no (não se escreve em ficheiros: o repositório é público).
+#
+# O site continua aberto aos motores de busca, como estava no GitHub Pages (sem noindex).
+#
+# DOIS JOBS: o «construir» (sem segredos: constrói e embrulha a _site num artefacto) e o «publicar» (só ele tem o
+# token: sem checkout, confere o embrulho, escreve a configuração do wrangler aqui e publica).
+name: Publicar na Cloudflare
 
 on:
   # Publica automaticamente em cada push para a branch principal.
@@ -7,46 +15,103 @@ on:
   # Permite também acionar manualmente (separador Actions → "Run workflow").
   workflow_dispatch:
 
-# Permissões necessárias para publicar no GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
-# Permite uma publicação concorrente; não cancela publicações em curso
+# Uma publicação nova cancela a que está a correr: publica-se sempre o commit mais recente.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: publicar
+  cancel-in-progress: true
 
 jobs:
-  build:
+  construir:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Instalar Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: npm
       - name: Instalar dependências
         run: npm ci
       - name: Build (Astro)
-        run: npm run build
-      - name: Configurar Pages
-        uses: actions/configure-pages@v5
-      - name: Carregar artefacto
-        uses: actions/upload-pages-artifact@v3
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "${SITE_URL:-}" || { echo "::error title=Publicação::Falta a variável SITE_URL do repositório."; exit 1; }
+          npm run build
+          mv dist _site
+      - name: Conferir o que sai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          test -f _site/index.html || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html   || { echo "FALTA _site/404.html"; exit 1; }
+          grep -qF "${SITE_URL%/}/sitemap-index.xml" _site/robots.txt || { echo "o robots.txt não leva o endereço novo"; exit 1; }
+          if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi
+          if grep -rlIF '/Marmovar/' _site; then echo "sobrou o prefixo /Marmovar/"; exit 1; fi
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: Preparar para a Cloudflare
+        run: bash scripts/preparar-cloudflare.sh _site
+      - name: Embrulhar o site
+        run: tar -czf site.tgz -C _site .
+      - name: Guardar o site construído
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: ./dist
+          name: site
+          path: site.tgz
+          if-no-files-found: error
+          retention-days: 7
 
-  deploy:
-    needs: build
+  publicar:
+    needs: construir
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions: {}
     steps:
-      - name: Publicar no GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Buscar o site construído
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+      - name: Preparar o site
+        run: |
+          set -euo pipefail
+          test "$(ls -A)" = "site.tgz" || { echo "o artefacto traz mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          tar -tzf site.tgz > nomes.txt
+          tar -tvzf site.tgz > tipos.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' nomes.txt; then echo "caminhos proibidos no embrulho"; exit 1; fi
+          if grep -Evq '^[-d]' tipos.txt; then echo "ligações ou ficheiros especiais no embrulho"; grep -Ev '^[-d]' tipos.txt; exit 1; fi
+          rm nomes.txt tipos.txt
+          mkdir _site && tar -xzf site.tgz -C _site && rm site.tgz
+          test -f _site/index.html  || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html    || { echo "FALTA _site/404.html"; exit 1; }
+          test -f _site/_redirects  || { echo "FALTA _site/_redirects"; exit 1; }
+          test -z "$(find _site -name '*.md')" || { echo ".md NÃO devia ser publicado"; exit 1; }
+          for x in .git .github scripts src content node_modules wrangler.json wrangler.jsonc wrangler.toml .dev.vars .env; do
+            test ! -e "_site/$x" || { echo "$x NÃO devia ser publicado"; exit 1; }
+          done
+          cat > wrangler.json <<JSON
+          {
+            "name": "marmovar-site",
+            "compatibility_date": "2026-12-01",
+            "assets": { "directory": "./_site", "html_handling": "none", "not_found_handling": "404-page" },
+            "workers_dev": true,
+            "preview_urls": false
+          }
+          JSON
+          cat wrangler.json
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: Publicar na Cloudflare
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.145.0'
+          command: deploy --config wrangler.json
