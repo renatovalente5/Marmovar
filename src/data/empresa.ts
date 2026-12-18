@@ -123,3 +123,17 @@ export const notaCustoChamada =
   empresa.telefoneTipo === 'movel'
     ? 'Chamada para a rede móvel nacional'
     : 'Chamada para a rede fixa nacional';
+
+/**
+ * Nota de custo de chamada (DL 59/2021) do número do WhatsApp, que também se vê nos Contactos. O tipo sai do
+ * próprio número (91/92/93/96 = móvel, 2xx = fixo), e não de um campo à parte que se pudesse desacertar; um
+ * número que não seja português pára a construção, em vez de ficar sem nota.
+ */
+export const notaCustoWhatsapp = (() => {
+  const nacional = empresa.whatsapp.replace(/\D/g, '').replace(/^351(?=\d{9}$)/, '');
+  if (/^9[1236]\d{7}$/.test(nacional)) return 'Chamada para a rede móvel nacional';
+  if (/^2\d{8}$/.test(nacional)) return 'Chamada para a rede fixa nacional';
+  throw new Error(
+    `O número do WhatsApp (${empresa.whatsapp}) não é um número português reconhecido: sem ele não há nota do custo da chamada.`,
+  );
+})();
